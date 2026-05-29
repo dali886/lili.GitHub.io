@@ -10,6 +10,22 @@
     },
     "items": [
         {
+            "id": "http://lili.GitHub.io/building-modern-web-apps-with-markdown.html",
+            "url": "http://lili.GitHub.io/building-modern-web-apps-with-markdown.html",
+            "title": "Building Modern Web Apps with Markdown",
+            "summary": "A guide to building modern web applications with Markdown rendering, syntax highlighting, and auto-generated table of contents.",
+            "content_html": "<p>A guide to building modern web applications with Markdown rendering, syntax highlighting, and auto-generated table of contents.</p>",
+            "author": {
+                "name": "dali"
+            },
+            "tags": [
+                "markdown",
+                "web-development"
+            ],
+            "date_published": "2026-05-29T15:00:00+00:00",
+            "date_modified": "2026-05-29T15:00:00+00:00"
+        },
+        {
             "id": "http://lili.GitHub.io/ni-hao-ya-da-xiao-huo.html",
             "url": "http://lili.GitHub.io/ni-hao-ya-da-xiao-huo.html",
             "title": "你好呀大小伙",

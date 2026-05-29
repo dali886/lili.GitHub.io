@@ -3,11 +3,32 @@
     <title>Dali</title>
     <link href="http://lili.GitHub.io/feed.xml" rel="self" />
     <link href="http://lili.GitHub.io" />
-    <updated>2024-03-18T17:21:43+08:00</updated>
+    <updated>2026-05-29T15:00:00+00:00</updated>
     <author>
         <name>dali</name>
     </author>
     <id>http://lili.GitHub.io</id>
+
+    <entry>
+        <title>Building Modern Web Apps with Markdown</title>
+        <author>
+            <name>dali</name>
+        </author>
+        <link href="http://lili.GitHub.io/building-modern-web-apps-with-markdown.html"/>
+        <id>http://lili.GitHub.io/building-modern-web-apps-with-markdown.html</id>
+
+        <updated>2026-05-29T15:00:00+00:00</updated>
+            <summary>
+                <![CDATA[
+                    A guide to building modern web applications with Markdown rendering, syntax highlighting, and auto-generated table of contents.
+                ]]>
+            </summary>
+        <content type="html">
+            <![CDATA[
+                <p>A guide to building modern web applications with Markdown rendering, syntax highlighting, and auto-generated table of contents.</p>
+            ]]>
+        </content>
+    </entry>
 
     <entry>
         <title>你好呀大小伙</title>

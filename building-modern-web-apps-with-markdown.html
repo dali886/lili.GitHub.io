@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en-gb">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Building Modern Web Apps with Markdown - Dali</title>
+    <meta name="description" content="A guide to building modern web applications with Markdown rendering, syntax highlighting, and auto-generated table of contents.">
+    <meta name="generator" content="Publii Open-Source CMS for Static Site">
+    <link rel="canonical" href="http://lili.GitHub.io/building-modern-web-apps-with-markdown.html">
+    <link rel="alternate" type="application/atom+xml" href="http://lili.GitHub.io/feed.xml">
+    <link rel="alternate" type="application/json" href="http://lili.GitHub.io/feed.json">
+    <meta property="og:title" content="Building Modern Web Apps with Markdown">
+    <meta property="og:site_name" content="Dali">
+    <meta property="og:description" content="A guide to building modern web applications with Markdown rendering, syntax highlighting, and auto-generated table of contents.">
+    <meta property="og:url" content="http://lili.GitHub.io/building-modern-web-apps-with-markdown.html">
+    <meta property="og:type" content="article">
+    <link rel="stylesheet" href="http://lili.GitHub.io/assets/css/style.css?v=6fbb1e8931a5afe843374fd67c192c86">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script type="application/ld+json">{"@context":"http://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"http://lili.GitHub.io/building-modern-web-apps-with-markdown.html"},"headline":"Building Modern Web Apps with Markdown","datePublished":"2026-05-29T15:00:00+00:00","dateModified":"2026-05-29T15:00:00+00:00","description":"A guide to building modern web applications with Markdown rendering, syntax highlighting, and auto-generated table of contents.","author":{"@type":"Person","name":"dali","url":"http://lili.GitHub.io/authors/dali/"},"publisher":{"@type":"Organization","name":"dali"}}</script>
+    <style>
+        .toc {
+            background: var(--lighter);
+            border-left: 4px solid var(--color);
+            border-radius: var(--border-radius);
+            padding: 1.2rem 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .toc__title {
+            font-size: 1.1rem;
+            font-weight: var(--font-weight-bold);
+            margin: 0 0 0.75rem;
+            color: var(--headings-color);
+        }
+        .toc__list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .toc__list .toc__list {
+            padding-left: 1.2rem;
+        }
+        .toc__list li {
+            margin: 0.3rem 0;
+        }
+        .toc__list a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+        .toc__list a:hover {
+            color: var(--color);
+        }
+        .post__content h2 {
+            margin-top: 2.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--light);
+        }
+        .post__content h3 {
+            margin-top: 1.8rem;
+        }
+        .post__content pre {
+            border-radius: var(--border-radius);
+            margin: 1.5rem 0;
+            overflow-x: auto;
+        }
+        .post__content code {
+            font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+            font-size: 0.9em;
+        }
+        .post__content p code {
+            background: var(--lighter);
+            padding: 0.15em 0.4em;
+            border-radius: 3px;
+            font-size: 0.88em;
+        }
+        .post__content blockquote {
+            border-left: 4px solid var(--color);
+            margin: 1.5rem 0;
+            padding: 0.5rem 1.2rem;
+            background: var(--lighter);
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+        }
+        .post__content blockquote p {
+            margin: 0.5rem 0;
+        }
+        .post__content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+        .post__content th,
+        .post__content td {
+            border: 1px solid var(--light);
+            padding: 0.6rem 1rem;
+            text-align: left;
+        }
+        .post__content th {
+            background: var(--lighter);
+            font-weight: var(--font-weight-bold);
+        }
+        .post__content ul,
+        .post__content ol {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+        }
+        .post__content li {
+            margin: 0.4rem 0;
+        }
+        #markdown-source {
+            display: none;
+        }
+    </style>
+    <noscript><style>img[loading] { opacity: 1; }</style></noscript>
+</head>
+<body>
+    <div class="site-container">
+        <header class="top" id="js-header">
+            <a class="logo" href="http://lili.GitHub.io/">Dali</a>
+            <nav class="navbar js-navbar">
+                <button class="navbar__toggle js-toggle" aria-label="Menu" aria-haspopup="true" aria-expanded="false">
+                    <span class="navbar__toggle-box"><span class="navbar__toggle-inner">Menu</span></span>
+                </button>
+                <ul class="navbar__menu"></ul>
+            </nav>
+        </header>
+
+        <main>
+            <article class="post">
+                <div class="hero">
+                    <header class="hero__content">
+                        <div class="wrapper">
+                            <div class="post__meta">
+                                <time datetime="2026-05-29T15:00">May 29, 2026</time>
+                            </div>
+                            <h1>Building Modern Web Apps with Markdown</h1>
+                            <div class="post__meta post__meta--author">
+                                <a href="http://lili.GitHub.io/authors/dali/" class="feed__author">dali</a>
+                            </div>
+                        </div>
+                    </header>
+                </div>
+
+                <div class="wrapper post__entry">
+                    <nav class="toc" id="toc" aria-label="Table of Contents">
+                        <p class="toc__title">Table of Contents</p>
+                        <ul class="toc__list" id="toc-list"></ul>
+                    </nav>
+                    <div class="post__content" id="post-content"></div>
+                </div>
+
+                <textarea id="markdown-source">
+## Introduction
+
+Markdown has become the **de facto** standard for writing technical content on the web. From documentation to blog posts, it provides a clean and readable syntax that converts effortlessly to HTML.
+
+In this post, we'll explore how to build a modern blog post page that supports:
+
+- **Markdown rendering** using [marked.js](https://marked.js.org/)
+- **Syntax highlighting** with [highlight.js](https://highlightjs.org/)
+- **Auto-generated table of contents** from headings
+
+> **Note:** This blog post itself is rendered from Markdown! The raw source is embedded in the page and processed client-side.
+
+## Getting Started
+
+### Setting Up the Project
+
+The basic idea is simple: embed raw markdown in the page, then use JavaScript to parse it into HTML. For syntax highlighting, we apply highlight.js after the markdown is rendered.
+
+Here is a minimal setup using CDN links:
+
+```html
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;My Blog Post&lt;/title&gt;
+    &lt;link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div id="content"&gt;&lt;/div&gt;
+    &lt;textarea id="source" style="display:none"&gt;# Your Markdown Here&lt;/textarea&gt;
+    &lt;script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"&gt;&lt;/script&gt;
+    &lt;script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+```
+
+### Installing Dependencies
+
+If you are working with a build tool, you can install the libraries via npm:
+
+```bash
+# Install marked for Markdown parsing
+npm install marked
+
+# Install highlight.js for syntax highlighting
+npm install highlight.js
+
+# Or use a CDN for static sites
+# https://cdn.jsdelivr.net/npm/marked/marked.min.js
+# https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js
+```
+
+## Markdown Features Demo
+
+### Text Formatting
+
+Markdown supports a variety of text formatting options:
+
+- **Bold text** for emphasis
+- *Italic text* for subtle emphasis
+- ~~Strikethrough~~ for deleted content
+- `Inline code` for technical terms
+- [Links](https://example.com) to external resources
+
+### Code Blocks with Syntax Highlighting
+
+One of the most powerful features is syntax-highlighted code blocks. Here are examples in several languages:
+
+#### JavaScript
+
+```javascript
+// A simple Express.js server
+const express = require('express');
+const app = express();
+const PORT = 3000;
+
+app.get('/api/posts', async (req, res) =&gt; {
+    try {
+        const posts = await Post.find()
+            .sort({ createdAt: -1 })
+            .limit(10);
+        res.json({ success: true, data: posts });
+    } catch (error) {
+        res.status(500).json({ success: false, error: error.message });
+    }
+});
+
+app.listen(PORT, () =&gt; {
+    console.log(`Server running on http://localhost:${PORT}`);
+});
+```
+
+#### Python
+
+```python
+from dataclasses import dataclass
+from typing import Optional
+import asyncio
+import aiohttp
+
+@dataclass
+class BlogPost:
+    title: str
+    content: str
+    author: str
+    tags: list[str]
+    published: bool = False
+    views: int = 0
+
+    def summary(self, max_length: int = 150) -&gt; str:
+        """Return a truncated summary of the post content."""
+        if len(self.content) &lt;= max_length:
+            return self.content
+        return self.content[:max_length].rsplit(' ', 1)[0] + '...'
+
+async def fetch_posts(url: str) -&gt; list[dict]:
+    async with aiohttp.ClientSession() as session:
+        async with session.get(url) as response:
+            return await response.json()
+```
+
+#### CSS
+
+```css
+/* Modern card component with CSS custom properties */
+.card {
+    --card-padding: 1.5rem;
+    --card-radius: 12px;
+    --card-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+
+    background: var(--card-bg, #ffffff);
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
+    padding: var(--card-padding);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.15);
+}
+
+@media (prefers-color-scheme: dark) {
+    .card {
+        --card-bg: #1e1e2e;
+        --card-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3);
+    }
+}
+```
+
+#### Rust
+
+```rust
+use serde::{Deserialize, Serialize};
+use std::collections::HashMap;
+
+#[derive(Debug, Serialize, Deserialize)]
+struct Article {
+    title: String,
+    body: String,
+    tags: Vec&lt;String&gt;,
+    metadata: HashMap&lt;String, String&gt;,
+}
+
+impl Article {
+    fn new(title: &amp;str, body: &amp;str) -&gt; Self {
+        Self {
+            title: title.to_string(),
+            body: body.to_string(),
+            tags: Vec::new(),
+            metadata: HashMap::new(),
+        }
+    }
+
+    fn word_count(&amp;self) -&gt; usize {
+        self.body.split_whitespace().count()
+    }
+}
+
+fn main() {
+    let mut article = Article::new(
+        "Hello Rust",
+        "Rust is a systems programming language.",
+    );
+    article.tags.push("rust".into());
+    println!("Word count: {}", article.word_count());
+}
+```
+
+### Tables
+
+Markdown tables are great for presenting structured data:
+
+| Feature | marked.js | markdown-it | remark |
+|---------|-----------|-------------|--------|
+| Speed | Fast | Moderate | Slow |
+| Size | 32 KB | 68 KB | 120 KB+ |
+| Plugins | Limited | Extensive | Extensive |
+| GFM Support | Yes | Yes | Yes |
+| Tree Access | No | Yes | Yes (AST) |
+
+### Blockquotes
+
+> "Any fool can write code that a computer can understand. Good programmers write code that humans can understand."
+> — *Martin Fowler*
+
+### Lists
+
+#### Ordered List
+
+1. Parse the markdown source
+2. Apply syntax highlighting to code blocks
+3. Generate the table of contents from headings
+4. Render the final HTML to the page
+
+#### Unordered List with Nesting
+
+- Frontend Technologies
+    - React / Vue / Svelte
+    - TypeScript
+    - CSS-in-JS or Tailwind
+- Backend Technologies
+    - Node.js / Deno / Bun
+    - Python / Go / Rust
+    - PostgreSQL / MongoDB
+
+## Building the Table of Contents
+
+The table of contents is generated automatically by scanning the rendered HTML for heading elements. Here is how it works:
+
+```javascript
+function generateTOC(contentEl, tocListEl) {
+    const headings = contentEl.querySelectorAll('h2, h3');
+    let lastH2Item = null;
+
+    headings.forEach((heading) =&gt; {
+        const id = heading.textContent
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/(^-|-$)/g, '');
+        heading.id = id;
+
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = '#' + id;
+        a.textContent = heading.textContent;
+        li.appendChild(a);
+
+        if (heading.tagName === 'H3') {
+            if (lastH2Item) {
+                let subList = lastH2Item.querySelector('.toc__list');
+                if (!subList) {
+                    subList = document.createElement('ul');
+                    subList.className = 'toc__list';
+                    lastH2Item.appendChild(subList);
+                }
+                subList.appendChild(li);
+            }
+        } else {
+            lastH2Item = li;
+            tocListEl.appendChild(li);
+        }
+    });
+}
+```
+
+## Conclusion
+
+Combining Markdown rendering with syntax highlighting and an auto-generated table of contents creates a powerful blogging experience. The approach used in this post demonstrates that you don't need a complex build pipeline — a few well-chosen libraries and some vanilla JavaScript can go a long way.
+
+**Key takeaways:**
+
+1. **marked.js** is lightweight and fast for client-side Markdown rendering
+2. **highlight.js** provides beautiful syntax highlighting for 190+ languages
+3. A **table of contents** improves navigation for longer technical posts
+4. Static sites can be enhanced with client-side JavaScript without sacrificing simplicity
+                </textarea>
+
+                <footer class="wrapper post__footer">
+                    <p class="post__last-updated">This article was updated on May 29, 2026</p>
+                    <ul class="post__tag">
+                        <li><a href="http://lili.GitHub.io/tags/markdown/">markdown</a></li>
+                        <li><a href="http://lili.GitHub.io/tags/web-development/">web-development</a></li>
+                    </ul>
+                    <div class="post__share"></div>
+                    <div class="post__bio bio">
+                        <div>
+                            <h3 class="bio__name"><a href="http://lili.GitHub.io/authors/dali/" rel="author">dali</a></h3>
+                        </div>
+                    </div>
+                </footer>
+            </article>
+        </main>
+
+        <footer class="footer">
+            <div class="footer__copyright">
+                <p>Powered by Publii</p>
+            </div>
+            <button onclick="backToTopFunction()" id="backToTop" class="footer__bttop" aria-label="Back to top" title="Back to top">
+                <svg><use xlink:href="http://lili.GitHub.io/assets/svg/svg-map.svg#toparrow"/></svg>
+            </button>
+        </footer>
+    </div>
+
+    <script defer src="http://lili.GitHub.io/assets/js/scripts.min.js?v=f47c11534595205f20935f0db2a62a85"></script>
+    <script>window.publiiThemeMenuConfig={mobileMenuMode:'sidebar',animationSpeed:300,submenuWidth:'auto',doubleClickTime:500,mobileMenuExpandableSubmenus:true,relatedContainerForOverlayMenuSelector:'.top'};</script>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/bash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/css.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/rust.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/xml.min.js"></script>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var source = document.getElementById('markdown-source');
+        var contentEl = document.getElementById('post-content');
+        var tocListEl = document.getElementById('toc-list');
+
+        if (!source || !contentEl) return;
+
+        var md = source.value;
+
+        // Dedent: remove common leading whitespace
+        var lines = md.split('\n');
+        var minIndent = Infinity;
+        lines.forEach(function (line) {
+            if (line.trim().length === 0) return;
+            var match = line.match(/^(\s*)/);
+            if (match && match[1].length < minIndent) {
+                minIndent = match[1].length;
+            }
+        });
+        if (minIndent < Infinity && minIndent > 0) {
+            lines = lines.map(function (line) {
+                return line.substring(minIndent);
+            });
+        }
+        md = lines.join('\n').trim();
+
+        // Render markdown with marked.js
+        contentEl.innerHTML = marked.parse(md, { gfm: true, breaks: false });
+
+        // Apply syntax highlighting with highlight.js
+        contentEl.querySelectorAll('pre code').forEach(function (block) {
+            hljs.highlightElement(block);
+        });
+
+        // Generate Table of Contents
+        var headings = contentEl.querySelectorAll('h2, h3');
+        var lastH2Item = null;
+
+        headings.forEach(function (heading) {
+            var id = heading.textContent
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/(^-|-$)/g, '');
+            heading.id = id;
+
+            var li = document.createElement('li');
+            var a = document.createElement('a');
+            a.href = '#' + id;
+            a.textContent = heading.textContent;
+            li.appendChild(a);
+
+            if (heading.tagName === 'H3') {
+                if (lastH2Item) {
+                    var subList = lastH2Item.querySelector('.toc__list');
+                    if (!subList) {
+                        subList = document.createElement('ul');
+                        subList.className = 'toc__list';
+                        lastH2Item.appendChild(subList);
+                    }
+                    subList.appendChild(li);
+                }
+            } else {
+                lastH2Item = li;
+                tocListEl.appendChild(li);
+            }
+        });
+
+        // Smooth scrolling for TOC links
+        tocListEl.addEventListener('click', function (e) {
+            if (e.target.tagName === 'A') {
+                e.preventDefault();
+                var target = document.querySelector(e.target.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    history.pushState(null, null, e.target.getAttribute('href'));
+                }
+            }
+        });
+    });
+
+    var images = document.querySelectorAll('img[loading]');
+    for (var i = 0; i < images.length; i++) {
+        if (images[i].complete) {
+            images[i].classList.add('is-loaded');
+        } else {
+            images[i].addEventListener('load', function () {
+                this.classList.add('is-loaded');
+            }, false);
+        }
+    }
+    </script>
+</body>
+</html>
