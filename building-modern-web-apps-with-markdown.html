@@ -144,13 +144,13 @@
 
                 <div class="wrapper post__entry">
                     <nav class="toc" id="toc" aria-label="Table of Contents">
-                        <p class="toc__title">📑 Table of Contents</p>
+                        <p class="toc__title">Table of Contents</p>
                         <ul class="toc__list" id="toc-list"></ul>
                     </nav>
                     <div class="post__content" id="post-content"></div>
                 </div>
 
-                <script id="markdown-source" type="text/markdown">
+                <textarea id="markdown-source">
 ## Introduction
 
 Markdown has become the **de facto** standard for writing technical content on the web. From documentation to blog posts, it provides a clean and readable syntax that converts effortlessly to HTML.
@@ -165,32 +165,32 @@ In this post, we'll explore how to build a modern blog post page that supports:
 
 ## Getting Started
 
-### Setting Up the HTML Structure
+### Setting Up the Project
 
-The basic structure of a markdown-powered blog post is straightforward. You embed the raw markdown content in a hidden element and render it with JavaScript:
+The basic idea is simple: embed raw markdown in the page, then use JavaScript to parse it into HTML. For syntax highlighting, we apply highlight.js after the markdown is rendered.
+
+Here is a minimal setup using CDN links:
 
 ```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <title>My Blog Post</title>
-    <link rel="stylesheet" href="highlight.css">
-</head>
-<body>
-    <div id="content"></div>
-    <script id="source" type="text/markdown">
-        # Your Markdown Here
-    </script>
-    <script src="marked.min.js"></script>
-    <script src="highlight.min.js"></script>
-</body>
-</html>
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;My Blog Post&lt;/title&gt;
+    &lt;link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div id="content"&gt;&lt;/div&gt;
+    &lt;textarea id="source" style="display:none"&gt;# Your Markdown Here&lt;/textarea&gt;
+    &lt;script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"&gt;&lt;/script&gt;
+    &lt;script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 ### Installing Dependencies
 
-If you're working with a build tool, you can install the libraries via npm:
+If you are working with a build tool, you can install the libraries via npm:
 
 ```bash
 # Install marked for Markdown parsing
@@ -200,7 +200,7 @@ npm install marked
 npm install highlight.js
 
 # Or use a CDN for static sites
-# https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.0/marked.min.js
+# https://cdn.jsdelivr.net/npm/marked/marked.min.js
 # https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js
 ```
 
@@ -228,7 +228,7 @@ const express = require('express');
 const app = express();
 const PORT = 3000;
 
-app.get('/api/posts', async (req, res) => {
+app.get('/api/posts', async (req, res) =&gt; {
     try {
         const posts = await Post.find()
             .sort({ createdAt: -1 })
@@ -239,7 +239,7 @@ app.get('/api/posts', async (req, res) => {
     }
 });
 
-app.listen(PORT, () => {
+app.listen(PORT, () =&gt; {
     console.log(`Server running on http://localhost:${PORT}`);
 });
 ```
@@ -261,13 +261,13 @@ class BlogPost:
     published: bool = False
     views: int = 0
 
-    def summary(self, max_length: int = 150) -> str:
+    def summary(self, max_length: int = 150) -&gt; str:
         """Return a truncated summary of the post content."""
-        if len(self.content) <= max_length:
+        if len(self.content) &lt;= max_length:
             return self.content
         return self.content[:max_length].rsplit(' ', 1)[0] + '...'
 
-async def fetch_posts(url: str) -> list[dict]:
+async def fetch_posts(url: str) -&gt; list[dict]:
     async with aiohttp.ClientSession() as session:
         async with session.get(url) as response:
             return await response.json()
@@ -312,12 +312,12 @@ use std::collections::HashMap;
 struct Article {
     title: String,
     body: String,
-    tags: Vec<String>,
-    metadata: HashMap<String, String>,
+    tags: Vec&lt;String&gt;,
+    metadata: HashMap&lt;String, String&gt;,
 }
 
 impl Article {
-    fn new(title: &str, body: &str) -> Self {
+    fn new(title: &amp;str, body: &amp;str) -&gt; Self {
         Self {
             title: title.to_string(),
             body: body.to_string(),
@@ -326,7 +326,7 @@ impl Article {
         }
     }
 
-    fn word_count(&self) -> usize {
+    fn word_count(&amp;self) -&gt; usize {
         self.body.split_whitespace().count()
     }
 }
@@ -347,10 +347,10 @@ Markdown tables are great for presenting structured data:
 
 | Feature | marked.js | markdown-it | remark |
 |---------|-----------|-------------|--------|
-| Speed | ⚡ Fast | Moderate | Slow |
+| Speed | Fast | Moderate | Slow |
 | Size | 32 KB | 68 KB | 120 KB+ |
 | Plugins | Limited | Extensive | Extensive |
-| GFM Support | ✅ Yes | ✅ Yes | ✅ Yes |
+| GFM Support | Yes | Yes | Yes |
 | Tree Access | No | Yes | Yes (AST) |
 
 ### Blockquotes
@@ -380,15 +380,14 @@ Markdown tables are great for presenting structured data:
 
 ## Building the Table of Contents
 
-The table of contents is generated automatically by scanning the rendered HTML for heading elements. Here's how it works:
+The table of contents is generated automatically by scanning the rendered HTML for heading elements. Here is how it works:
 
 ```javascript
 function generateTOC(contentEl, tocListEl) {
     const headings = contentEl.querySelectorAll('h2, h3');
-    const list = [];
+    let lastH2Item = null;
 
-    headings.forEach((heading, index) => {
-        // Create a unique ID for each heading
+    headings.forEach((heading) =&gt; {
         const id = heading.textContent
             .toLowerCase()
             .replace(/[^a-z0-9]+/g, '-')
@@ -402,17 +401,17 @@ function generateTOC(contentEl, tocListEl) {
         li.appendChild(a);
 
         if (heading.tagName === 'H3') {
-            // Nest H3 under the last H2
-            let subList = list[list.length - 1]
-                ?.querySelector('.toc__list');
-            if (!subList) {
-                subList = document.createElement('ul');
-                subList.className = 'toc__list';
-                list[list.length - 1]?.appendChild(subList);
+            if (lastH2Item) {
+                let subList = lastH2Item.querySelector('.toc__list');
+                if (!subList) {
+                    subList = document.createElement('ul');
+                    subList.className = 'toc__list';
+                    lastH2Item.appendChild(subList);
+                }
+                subList.appendChild(li);
             }
-            subList.appendChild(li);
         } else {
-            list.push(li);
+            lastH2Item = li;
             tocListEl.appendChild(li);
         }
     });
@@ -429,7 +428,7 @@ Combining Markdown rendering with syntax highlighting and an auto-generated tabl
 2. **highlight.js** provides beautiful syntax highlighting for 190+ languages
 3. A **table of contents** improves navigation for longer technical posts
 4. Static sites can be enhanced with client-side JavaScript without sacrificing simplicity
-                </script>
+                </textarea>
 
                 <footer class="wrapper post__footer">
                     <p class="post__last-updated">This article was updated on May 29, 2026</p>
@@ -460,7 +459,7 @@ Combining Markdown rendering with syntax highlighting and an auto-generated tabl
     <script defer src="http://lili.GitHub.io/assets/js/scripts.min.js?v=f47c11534595205f20935f0db2a62a85"></script>
     <script>window.publiiThemeMenuConfig={mobileMenuMode:'sidebar',animationSpeed:300,submenuWidth:'auto',doubleClickTime:500,mobileMenuExpandableSubmenus:true,relatedContainerForOverlayMenuSelector:'.top'};</script>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.0/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/bash.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/javascript.min.js"></script>
@@ -477,7 +476,7 @@ Combining Markdown rendering with syntax highlighting and an auto-generated tabl
 
         if (!source || !contentEl) return;
 
-        var md = source.textContent;
+        var md = source.value;
 
         // Dedent: remove common leading whitespace
         var lines = md.split('\n');
@@ -496,19 +495,13 @@ Combining Markdown rendering with syntax highlighting and an auto-generated tabl
         }
         md = lines.join('\n').trim();
 
-        // Configure marked with highlight.js
-        marked.setOptions({
-            highlight: function (code, lang) {
-                if (lang && hljs.getLanguage(lang)) {
-                    return hljs.highlight(code, { language: lang }).value;
-                }
-                return hljs.highlightAuto(code).value;
-            },
-            breaks: false,
-            gfm: true
-        });
+        // Render markdown with marked.js
+        contentEl.innerHTML = marked.parse(md, { gfm: true, breaks: false });
 
-        contentEl.innerHTML = marked.parse(md);
+        // Apply syntax highlighting with highlight.js
+        contentEl.querySelectorAll('pre code').forEach(function (block) {
+            hljs.highlightElement(block);
+        });
 
         // Generate Table of Contents
         var headings = contentEl.querySelectorAll('h2, h3');
